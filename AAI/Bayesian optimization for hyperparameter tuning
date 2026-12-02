@@ -1,0 +1,12 @@
+from skopt import BayesSearchCV
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.datasets import load_iris
+X, y = load_iris(return_X_y=True)
+model = RandomForestClassifier()
+search = BayesSearchCV(model, {
+'n_estimators': (10, 100),
+'max_depth': (2, 10)
+}, n_iter=10, cv=3)
+search.fit(X, y)
+print("Best Parameters:", search.best_params_)
+print("Best Accuracy:", search.best_score_)

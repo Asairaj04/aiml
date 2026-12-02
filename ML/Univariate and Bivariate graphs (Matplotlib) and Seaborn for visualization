@@ -1,0 +1,18 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+df = pd.read_csv("dataset.csv")
+print(df.head())
+print(df.describe())
+print(df.isnull().sum())
+df.hist(figsize=(10, 6))
+plt.show()
+sns.heatmap(df.corr(numeric_only=True), annot=True, cmap="coolwarm")
+plt.show()
+df.plot(kind="box", figsize=(10, 6))
+plt.show()
+target = "Result"
+X = df.drop(columns=[target])
+y = df[target]
+print("Features:", X.columns.tolist())
+print("Target:", target)

@@ -1,0 +1,25 @@
+import pandas as pd
+from sklearn.preprocessing import LabelEncoder, StandardScaler, Binarizer
+data = {
+'Name': ['Priya', 'Rahul', 'Sneha', 'Amit', 'Neha'],
+'Gender': ['Female', 'Male', 'Female', 'Male', 'Female'],
+'Age': [21, 22, 20, 23, 21],
+'Marks': [85, 72, 45, 90, 55],
+'Result': ['Pass', 'Pass', 'Fail', 'Pass', 'Pass']}
+df = pd.DataFrame(data)
+print("Original Dataset:")
+print(df)
+label_encoder = LabelEncoder()
+df['Gender_Encoded'] = label_encoder.fit_transform(df['Gender'])
+df['Result_Encoded'] = label_encoder.fit_transform(df['Result'])
+print("\nAfter Label Encoding:")
+print(df)
+scaler = StandardScaler()
+df['Age_Scaled'] = scaler.fit_transform(df[['Age']])
+df['Marks_Scaled'] = scaler.fit_transform(df[['Marks']])
+print("\nAfter Scaling:")
+print(df)
+binarizer = Binarizer(threshold=50)
+df['Marks_Binary'] = binarizer.fit_transform(df[['Marks']])
+print("\nAfter Binarization:")
+print(df)

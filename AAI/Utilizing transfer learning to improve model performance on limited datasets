@@ -1,0 +1,24 @@
+import numpy as np
+import tensorflow as tf
+from tensorflow.keras.applications import MobileNetV2
+from tensorflow.keras.applications.mobilenet_v2 import preprocess_input
+from tensorflow.keras.layers import Dense, GlobalAveragePooling2D
+from tensorflow.keras.models import Model
+from tensorflow.keras.datasets import cifar10
+from sklearn.metrics import accuracy_score
+(X_train, y_train), (X_test, y_test) = cifar10.load_data()
+X_train, y_train = X_train[:2000], y_train[:2000]
+X_test, y_test = X_test[:500], y_test[:500]
+X_train = preprocess_input(tf.image.resize(X_train, (96, 96)).numpy())
+X_test = preprocess_input(tf.image.resize(X_test, (96, 96)).numpy())
+base = MobileNetV2(weights="imagenet", include_top=False, input_shape=(96, 96, 3))
+base.trainable = False
+x = GlobalAveragePooling2D()(base.output)
+output = Dense(10, activation="softmax")(x)
+model = Model(base.input, output)
+model.compile(optimizer="adam", loss="sparse_categorical_crossentropy",
+metrics=["accuracy"])
+model.fit(X_train, y_train, epochs=3, batch_size=32)
+pred = np.argmax(model.predict(X_test), axis=1)
+print("Transfer Learning Accuracy:",
+round(accuracy_score(y_test.flatten(), pred) * 100, 2), "%")
